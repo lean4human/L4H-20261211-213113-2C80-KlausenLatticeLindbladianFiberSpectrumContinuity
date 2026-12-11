@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213113-2C80-KlausenLatticeLindbladianFiberSpectrumContinuity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use matrix-unit vectorization, the relative coordinate $m=y-x$, and the Fourier transform in $x$ with kernel $e^{-\\mathrm i q x}$. With the model in the assumptions, define the effective Hamiltonian coefficient at offset $s\\in\\mathbb Z$ by\n\n$$\nb(s)=h(s)-\\frac{\\mathrm iG}{2}\\sum_{t,w\\in I_r}\\overline{M(w,t+s)}\\,M(w,t).\n$$\n\nFor each $q\\in[0,2\\pi]$, the bounded fiber $A(q)=T(q)+F(q)$ on $\\ell^2(\\mathbb Z;\\mathbb C)$ acts on $u\\in\\ell^2(\\mathbb Z;\\mathbb C)$ at $m\\in\\mathbb Z$ by the following formulas.\n\n$$\n\\begin{aligned}\n(T(q)u)(m)\n  &=-\\mathrm i\\sum_{s\\in I_{2r}} b(s)e^{-\\mathrm i q s}u(m+s)\n      +\\mathrm i\\sum_{s\\in I_{2r}}\\overline{b(s)}u(m-s),\\\\\n(F(q)u)(m)\n  &=G\\sum_{a,b,c\\in I_r} e^{-\\mathrm i q(a-b)}M(a,b)\\overline{M(a+m,c)}\\,u(c-b).\n\\end{aligned}\n$$\n\nProve that the complex spectrum of these bounded operators varies continuously in the Hausdorff metric. In full, prove\n\n$$\n\\forall q_0\\in[0,2\\pi]\\ \\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall q\\in[0,2\\pi],\\qquad\n|q-q_0|<\\delta\\ \\Longrightarrow\\ d_H\\bigl(\\sigma(A(q)),\\sigma(A(q_0))\\bigr)<\\varepsilon.\n$$\n\nHere the Hausdorff metric on nonempty compact subsets $X,Y\\subset\\mathbb C$ is given by\n\n$$\nd_H(X,Y)=\\max\\left\\{\\sup_{x\\in X}\\inf_{y\\in Y}|x-y|,\\ \\sup_{y\\in Y}\\inf_{x\\in X}|x-y|\\right\\}.\n$$",
+          "title": "Hausdorff continuity of the fiber spectra of lattice Lindblad generators",
+          "value": "This would establish the infinite-volume continuity hypothesis in the paper’s criterion for convergence of periodic finite-volume spectra. It would control the complex spectrum of each fiber under a change of Fourier frequency."
+        },
+        "zh": {
+          "statement": "采用矩阵单位向量化，以 $m=y-x$ 为相对坐标，并对 $x$ 使用核为 $e^{-\\mathrm i q x}$ 的 Fourier 变换。对假设中的模型，定义有效哈密顿算子在偏移 $s\\in\\mathbb Z$ 处的系数\n\n$$\nb(s)=h(s)-\\frac{\\mathrm iG}{2}\\sum_{t,w\\in I_r}\\overline{M(w,t+s)}\\,M(w,t).\n$$\n\n对每个 $q\\in[0,2\\pi]$，有界纤维算子 $A(q)=T(q)+F(q)$ 作用在 $\\ell^2(\\mathbb Z;\\mathbb C)$ 上。对任意 $u\\in\\ell^2(\\mathbb Z;\\mathbb C)$ 和 $m\\in\\mathbb Z$，其分量由下式给出。\n\n$$\n\\begin{aligned}\n(T(q)u)(m)\n  &=-\\mathrm i\\sum_{s\\in I_{2r}} b(s)e^{-\\mathrm i q s}u(m+s)\n      +\\mathrm i\\sum_{s\\in I_{2r}}\\overline{b(s)}u(m-s),\\\\\n(F(q)u)(m)\n  &=G\\sum_{a,b,c\\in I_r} e^{-\\mathrm i q(a-b)}M(a,b)\\overline{M(a+m,c)}\\,u(c-b).\n\\end{aligned}\n$$\n\n证明这些有界算子的复谱关于 Hausdorff 度量连续，即证明\n\n$$\n\\forall q_0\\in[0,2\\pi]\\ \\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall q\\in[0,2\\pi],\\qquad\n|q-q_0|<\\delta\\ \\Longrightarrow\\ d_H\\bigl(\\sigma(A(q)),\\sigma(A(q_0))\\bigr)<\\varepsilon.\n$$\n\n这里非空紧集 $X,Y\\subset\\mathbb C$ 之间的 Hausdorff 度量为\n\n$$\nd_H(X,Y)=\\max\\left\\{\\sup_{x\\in X}\\inf_{y\\in Y}|x-y|,\\ \\sup_{y\\in Y}\\inf_{x\\in X}|x-y|\\right\\}.\n$$",
+          "title": "格点 Lindblad 生成元的纤维谱的 Hausdorff 连续性",
+          "value": "这将确立论文中周期有限体积谱收敛判据的无限体积连续性假设，并控制 Fourier 频率变化时每个纤维的复谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik Ravn Klausen"
+        ],
+        "locator": "Section Six, subsection Two, Further questions, page fourteen, first bullet, as applied to the first hypothesis of Theorem Four dot Six on page eight.",
+        "path": "README.md",
+        "prior_credit": "Frederik Ravn Klausen posed the question in the third arXiv version. Theorem Three dot Two constructs the fibers in the finite-range translation-invariant class. Corollary Three dot Three establishes operator norm continuity of the fibers and identifies the full spectrum as the union of their spectra. Theorem Four dot Six takes Hausdorff continuity of the fiber spectra as its first hypothesis.",
+        "revision": "0d4843cdd6b6ef842392a30f98777f9b485eb5c8",
+        "sha256": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa"
+      },
+      "state": "preparing",
+      "target_digest": "9f0f852818488ab2eb654fa3ec98b22e048fe4ff41a24fe2966695a67ed72cd6"
+    }
+  }
 }
