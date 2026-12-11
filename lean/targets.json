@@ -24,6 +24,30 @@
           "value": "这将确立论文中周期有限体积谱收敛判据的无限体积连续性假设，并控制 Fourier 频率变化时每个纤维的复谱。"
         }
       },
+      "review": {
+        "boundary_cases": "The radius can be zero, the jump matrix can vanish, and both frequency endpoints are included. The neighborhood at an endpoint is intersected with the closed interval.",
+        "correspondence": {
+          "conclusion": "At each base frequency, one positive frequency radius works for every nearby frequency and both directions of spectral approximation to any prescribed positive tolerance.",
+          "correspondence": "The two directed distance bounds realize the stated Hausdorff metric on nonempty compact complex spectra. The coordinate formula uniquely determines each bounded fiber on the interval.",
+          "definitions": "The model uses a banded self-adjoint difference kernel, translates of a finite support jump matrix, and the negative exponential Fourier transform in the first lattice coordinate.",
+          "hypotheses": "The statement covers every finite support radius, positive real coupling, and admissible pair of complex kernels in the class of Theorem Three dot Two. The jump matrix can have any rank.",
+          "reviewer": "site-review-kvR2M7zf4lyT4xxqJ0UoWBZEgG5nnUWlzcopVG2YkDg",
+          "scope": "The frozen proposition is item one of Theorem Four dot Six. Item two concerns convergence along consistent periodic finite volume grids. The fourth bullet on page fourteen asks about zero in the global spectrum.",
+          "source_statement": "The first bullet of Further questions on page fourteen asks to justify the conditions of Theorem Four dot Six. Its first item on page eight calls for Hausdorff continuity of the full infinite volume fiber spectra."
+        },
+        "dependencies": "The construction uses the model equation, the effective Hamiltonian, the vectorization and Fourier conventions, and the support assumptions. Corollary Three dot Three proves operator norm continuity. Theorem Four dot Six states the spectral continuity as a hypothesis.",
+        "domains": "The single-particle lattice and the relative coordinate are indexed by integers. Each fiber acts on square-summable complex sequences, and the frequency lies in the closed interval from zero to twice pi.",
+        "evidence": {
+          "audit_sha256": "47ecf864bf919c2cc59b51af08dd975f9b5efd2c935c9d12540ed188011fa384",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6ef84a3571d761c5c63da968f8410bf7554fd0b47ff96d754d83f19a0cd4998"
+        },
+        "nonvacuity": "Finite sums of integer shifts and finitely supported matrix entries determine a bounded operator for every admissible frequency. Its spectrum on the nonzero complex sequence space is nonempty and compact.",
+        "preparer": "site-publication-0d4843cdd6b6ef842392a30f98777f9b485eb5c8",
+        "reviewer": "site-review-kvR2M7zf4lyT4xxqJ0UoWBZEgG5nnUWlzcopVG2YkDg",
+        "source_sha256": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa",
+        "target_digest": "9f0f852818488ab2eb654fa3ec98b22e048fe4ff41a24fe2966695a67ed72cd6"
+      },
       "source": {
         "authors": [
           "Frederik Ravn Klausen"
@@ -34,7 +58,7 @@
         "revision": "0d4843cdd6b6ef842392a30f98777f9b485eb5c8",
         "sha256": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f0f852818488ab2eb654fa3ec98b22e048fe4ff41a24fe2966695a67ed72cd6"
     }
   }
