@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The support interval is closed and includes the endpoints. The radius may be zero and the jump kernel may vanish.",
+      "clause": "finite-range-translation-invariant-model",
+      "conclusion": "Both statements specify the same model data and produce the same finite support index set for the coordinate action.",
+      "definitions": "The Hamiltonian has row-minus-column entries. The jump operators translate both matrix indices of a single kernel by the same lattice site.",
+      "dependencies": "The shift of equation three gives translation covariance of the kernels. The Laurent representation implements the Hamiltonian range as matrix bandwidth.",
+      "hypotheses": "The coupling is strictly positive. The Hamiltonian kernel is conjugate symmetric and vanishes beyond the radius. The jump kernel vanishes when either index is outside the support interval.",
+      "nonvacuity": "Any positive coupling and the two zero kernels satisfy the hypotheses, and the finite supports also admit nonzero kernels.",
+      "quantifiers": "The radius, real coupling, and two complex kernels are universally quantified. Kernel support and symmetry conditions cover every integer index.",
+      "scope_and_credit": "The class is that of Klausen’s Theorem Three dot Two on page five. It permits arbitrary jump rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the frequency interval are included, and every integer output coordinate is allowed.",
+      "clause": "frequency-and-fiber-space",
+      "conclusion": "The Lean declarations give the domain of the frequency and the vector space on which the bounded fiber acts.",
+      "definitions": "The fiber space consists of square-summable complex sequences indexed by the integers. The frequency interval is closed.",
+      "dependencies": "Equation fourteen and Theorem Three dot Two fix the frequency and fiber domains. Appendix A gives the Fourier convention.",
+      "hypotheses": "The frequency and sequence restrictions apply to each fixed admissible kernel model from the assumptions.",
+      "nonvacuity": "The origin-supported unit sequence makes the fiber space nonzero. The closed frequency interval is nonempty.",
+      "quantifiers": "The action clause uses every frequency in the stated interval, every sequence in the fiber space, and every integer output index.",
+      "scope_and_credit": "These are the infinite volume fibers of Klausen’s Hilbert–Schmidt generator decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an extreme offset both contributing columns can still lie at support endpoints. At radius zero only the zero offset can contribute.",
+      "clause": "effective-hamiltonian-loss-coefficient",
+      "conclusion": "The formula gives the row-minus-column coefficient of the effective Hamiltonian. Its largest possible offsets in absolute value are twice the model radius.",
+      "definitions": "The Hamiltonian entry is corrected by the loss sum times minus the imaginary unit times half the coupling. Conjugation falls on the jump entry with column increased by the offset.",
+      "dependencies": "Equations one and ten supply the loss terms and the paper defines the effective Hamiltonian from them. In the loss product the column is the sum index and the row is that index plus the offset.",
+      "hypotheses": "The jump matrix vanishes outside the support square. The Hamiltonian entry vanishes outside its prescribed bandwidth.",
+      "nonvacuity": "The sum has a finite domain and defines the coefficient even when all products in it vanish.",
+      "quantifiers": "The coefficient is defined for every integer offset. Both loss sum indices range over the same finite support interval.",
+      "scope_and_credit": "This is the coordinate form of Klausen’s effective Hamiltonian, with the relative-coordinate and Fourier conventions of equations twelve to fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero offset contributes to both sums. All phases agree at the two endpoints because the offsets are integers.",
+      "clause": "laurent-fiber-action",
+      "conclusion": "The two Laurent terms are the actions of the effective Hamiltonian on the first tensor factor and its complex conjugate on the second, after the coordinate change.",
+      "definitions": "The first term has a negative imaginary factor, negative Fourier phase, and input shifted by the offset. The second has a positive imaginary factor, conjugated coefficient, and opposite shift.",
+      "dependencies": "Use the matrix-unit identity of equation nine, the relative coordinate of equation twelve, the phase of equation thirteen, and the negative exponent in the proof of Theorem Three dot Two.",
+      "hypotheses": "The bandwidth of the loss coefficient can reach twice that of the Hamiltonian. Both terms use the same fixed model.",
+      "nonvacuity": "Each sum is a finite linear combination of bounded translations on the given complex sequence space.",
+      "quantifiers": "For each frequency, input sequence, and output coordinate, both Laurent sums run over all integer offsets in the double-radius band.",
+      "scope_and_credit": "Corollary Three dot Three uses a band of twice the radius. The displayed action forms the Laurent part of Klausen’s complete fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero jump matrix gives the zero jump fiber. A relative input or output coordinate beyond twice the radius cannot contribute.",
+      "clause": "finite-range-jump-fiber-action",
+      "conclusion": "The triple sum uses the negative Fourier phase of the first output offset minus the first input offset and is multiplied by the positive real coupling.",
+      "definitions": "The conjugated jump entry uses the first output offset plus the relative output coordinate and the second input offset. The input sequence is evaluated at the second input offset minus the first.",
+      "dependencies": "Equation one and its vectorization in equation ten give the jump product. Equations twelve and thirteen give the index differences and the Fourier phase.",
+      "hypotheses": "The same lattice translation acts on both jump factors. The support rule kills terms whose second output index is outside the support.",
+      "nonvacuity": "Finitely many input and output coordinates determine the action, which gives a bounded finite rank operator for every allowed jump kernel.",
+      "quantifiers": "For each frequency, input sequence and relative output site the three jump indices range independently over the finite support.",
+      "scope_and_credit": "The proof of Klausen’s Theorem Three dot Two constructs this jump term for arbitrary rank. The theorem also gives a rank-one specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinates fix both frequency endpoints. Values of the real-indexed Lean family outside the closed interval are unconstrained.",
+      "clause": "bounded-complete-fiber",
+      "conclusion": "The coordinate equalities determine the same bounded fiber as the stated formulas. Equality at every coordinate makes it unique at each admissible frequency.",
+      "definitions": "The complete fiber adds the two Laurent terms and the jump term and acts as a bounded complex-linear endomorphism.",
+      "dependencies": "Theorem Three dot Two describes the direct integral fibers and the coordinate formulas use its matrix-unit change of coordinates.",
+      "hypotheses": "Finite bandwidth gives finitely many bounded shifts. The jump matrix has finite input and output coordinate support.",
+      "nonvacuity": "Finite shifts and finite coordinate support give an available bounded operator for each admissible frequency, so the existence clause has the intended interpretation.",
+      "quantifiers": "One operator-valued family is required for each given model, and its action is fixed for every admissible frequency, sequence and output coordinate.",
+      "scope_and_credit": "This construction records the meaning of Klausen’s complete fiber in the first hypothesis of Theorem Four dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At either endpoint the frequency neighborhood is relative to the closed interval. Both proximity inequalities are strict for every positive tolerance.",
+      "clause": "hausdorff-continuity-full-complex-spectra",
+      "conclusion": "Each base spectrum point has a nearby frequency spectrum point within tolerance and conversely. The complex norm of the difference is the distance used in both inequalities.",
+      "definitions": "The Hausdorff distance is the maximum of two directed distances. Each directed distance is the supremum over one spectrum of the point-to-set distance to the other.",
+      "dependencies": "The Hausdorff metric is defined on page eight. Corollary Three dot Three supplies norm continuity of the operators and identifies the global spectrum as their union.",
+      "hypotheses": "Both spectra are those of complete bounded fibers from the same fixed model, at real frequencies in the closed interval.",
+      "nonvacuity": "Bounded operators on the nonzero complex sequence space have nonempty compact spectra. Point-to-set distance is continuous and each directed supremum is attained.",
+      "quantifiers": "Each base frequency and positive tolerance admits one positive neighborhood radius that works for all admissible nearby frequencies and all spectral points.",
+      "scope_and_credit": "Klausen’s Further questions asks for the conditions of Theorem Four dot Six. The frozen claim is the first condition, which concerns the complete infinite volume fiber spectra.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6ef84a3571d761c5c63da968f8410bf7554fd0b47ff96d754d83f19a0cd4998",
+  "repository": "lean4human/L4H-20261211-213113-2C80-KlausenLatticeLindbladianFiberSpectrumContinuity",
+  "reviewer_operation": "site-review-kvR2M7zf4lyT4xxqJ0UoWBZEgG5nnUWlzcopVG2YkDg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first bullet on page fourteen explicitly asks to justify the conditions of Theorem Four dot Six. The frozen question is the independently stated first condition on page eight, the Hausdorff continuity of the complete infinite volume fiber spectra. The audit covers the model kernels, their support and symmetry, the frequency and sequence space, the effective Hamiltonian, both parts of the pointwise action, and the bounded realization. It also covers the base frequency, tolerance, common neighborhood and both directions of the spectral conclusion. The formulas use equation one, the effective Hamiltonian and equations nine through eleven, the relative coordinate in equation twelve, the negative Fourier phase in equation thirteen and Appendix A, and the double-radius bandwidth in Corollary Three dot Three. The second hypothesis and the conclusion about convergence of global periodic finite volume spectra are separate statements.",
+  "source_digest": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa",
+  "target_id": "proposition"
+}
