@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r$ be any nonnegative integer and let $G>0$ be real. Set $I_r=[-r,r]\\cap\\mathbb Z$. On the one-particle space $\\ell^2(\\mathbb Z)$ let $H$ be the bounded self-adjoint Hamiltonian with entries $H_{x,y}=h(x-y)$, where $h:\\mathbb Z\\to\\mathbb C$ satisfies $h(-s)=\\overline{h(s)}$ and is zero for $s\\notin I_r$. Let $M:\\mathbb Z^2\\to\\mathbb C$ vanish outside $I_r\\times I_r$. The jump operators are the lattice translates $(L_k)_{x,y}=M(x-k,y-k)$ for every $k\\in\\mathbb Z$. These are the finite-range, translation-invariant models in the decomposition of Theorem 3.2, with the Hamiltonian range read as matrix bandwidth. The jump matrix can have any rank.",
+      "id": "finite-range-translation-invariant-model",
+      "lean_fragment": "  ∀ (r : ℕ) (G : ℝ) (h : ℤ → ℂ) (jump : ℤ → ℤ → ℂ),\n    0 < G →\n    (∀ s : ℤ, h (-s) = star (h s)) →\n    (∀ s : ℤ, (r : ℤ) < |s| → h s = 0) →\n    (∀ x y : ℤ, (r : ℤ) < |x| ∨ (r : ℤ) < |y| → jump x y = 0) →\n    let support := Finset.Icc (-(r : ℤ)) (r : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $q\\in[0,2\\pi]$, the bounded fiber $A(q)=T(q)+F(q)$ on $\\ell^2(\\mathbb Z;\\mathbb C)$ acts on $u\\in\\ell^2(\\mathbb Z;\\mathbb C)$ at $m\\in\\mathbb Z$ by the following formulas.",
+      "id": "frequency-and-fiber-space",
+      "lean_fragment": "  let E := lp (fun _ : ℤ => ℂ) 2\n  let frequencies := Set.Icc (0 : ℝ) (2 * Real.pi)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use matrix-unit vectorization, the relative coordinate $m=y-x$, and the Fourier transform in $x$ with kernel $e^{-\\mathrm i q x}$. With the model in the assumptions, define the effective Hamiltonian coefficient at offset $s\\in\\mathbb Z$ by\n\n$$\nb(s)=h(s)-\\frac{\\mathrm iG}{2}\\sum_{t,w\\in I_r}\\overline{M(w,t+s)}\\,M(w,t).\n$$",
+      "id": "effective-hamiltonian-loss-coefficient",
+      "lean_fragment": "    let support := Finset.Icc (-(r : ℤ)) (r : ℤ)\n    let band := Finset.Icc (-(2 * (r : ℤ))) (2 * (r : ℤ))\n    let coefficient : ℤ → ℂ := fun s =>\n      h s - Complex.I * (G : ℂ) / 2 *\n        (∑ t ∈ support, ∑ w ∈ support, star (jump w (t + s)) * jump w t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(T(q)u)(m)\n  &=-\\mathrm i\\sum_{s\\in I_{2r}} b(s)e^{-\\mathrm i q s}u(m+s)\n      +\\mathrm i\\sum_{s\\in I_{2r}}\\overline{b(s)}u(m-s),\\\\",
+      "id": "laurent-fiber-action",
+      "lean_fragment": "    let band := Finset.Icc (-(2 * (r : ℤ))) (2 * (r : ℤ))\n    let coefficient : ℤ → ℂ := fun s =>\n      h s - Complex.I * (G : ℂ) / 2 *\n        (∑ t ∈ support, ∑ w ∈ support, star (jump w (t + s)) * jump w t)\n    let entry : ℝ → E → ℤ → ℂ := fun q u m =>\n      -Complex.I *\n          (∑ s ∈ band, coefficient s *\n            Complex.exp (-Complex.I * (q : ℂ) * (s : ℂ)) * u (m + s)) +\n        Complex.I * (∑ s ∈ band, star (coefficient s) * u (m - s)) +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(F(q)u)(m)\n  &=G\\sum_{a,b,c\\in I_r} e^{-\\mathrm i q(a-b)}M(a,b)\\overline{M(a+m,c)}\\,u(c-b).",
+      "id": "finite-range-jump-fiber-action",
+      "lean_fragment": "        (G : ℂ) * (∑ a ∈ support, ∑ b ∈ support, ∑ c ∈ support,\n          Complex.exp (-Complex.I * (q : ℂ) * ((a - b : ℤ) : ℂ)) *\n            jump a b * star (jump (a + m) c) * u (c - b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $q\\in[0,2\\pi]$, the bounded fiber $A(q)=T(q)+F(q)$ on $\\ell^2(\\mathbb Z;\\mathbb C)$ acts on $u\\in\\ell^2(\\mathbb Z;\\mathbb C)$ at $m\\in\\mathbb Z$ by the following formulas.\n\n$$\n\\begin{aligned}\n(T(q)u)(m)\n  &=-\\mathrm i\\sum_{s\\in I_{2r}} b(s)e^{-\\mathrm i q s}u(m+s)\n      +\\mathrm i\\sum_{s\\in I_{2r}}\\overline{b(s)}u(m-s),\\\\\n(F(q)u)(m)\n  &=G\\sum_{a,b,c\\in I_r} e^{-\\mathrm i q(a-b)}M(a,b)\\overline{M(a+m,c)}\\,u(c-b).\n\\end{aligned}\n$$",
+      "id": "bounded-complete-fiber",
+      "lean_fragment": "    ∃ A : ℝ → (E →L[ℂ] E),\n      (∀ q ∈ frequencies, ∀ (u : E) (m : ℤ), A q u m = entry q u m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the complex spectrum of these bounded operators varies continuously in the Hausdorff metric. In full, prove\n\n$$\n\\forall q_0\\in[0,2\\pi]\\ \\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall q\\in[0,2\\pi],\\qquad\n|q-q_0|<\\delta\\ \\Longrightarrow\\ d_H\\bigl(\\sigma(A(q)),\\sigma(A(q_0))\\bigr)<\\varepsilon.\n$$\n\nHere the Hausdorff metric on nonempty compact subsets $X,Y\\subset\\mathbb C$ is given by\n\n$$\nd_H(X,Y)=\\max\\left\\{\\sup_{x\\in X}\\inf_{y\\in Y}|x-y|,\\ \\sup_{y\\in Y}\\inf_{x\\in X}|x-y|\\right\\}.\n$$",
+      "id": "hausdorff-continuity-full-complex-spectra",
+      "lean_fragment": "      (∀ q₀ ∈ frequencies, ∀ ε : ℝ, 0 < ε →\n        ∃ δ : ℝ, 0 < δ ∧\n          ∀ q ∈ frequencies, |q - q₀| < δ →\n            (∀ z ∈ spectrum ℂ (A q₀), ∃ w ∈ spectrum ℂ (A q), ‖z - w‖ < ε) ∧\n            (∀ w ∈ spectrum ℂ (A q), ∃ z ∈ spectrum ℂ (A q₀), ‖w - z‖ < ε))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d4843cdd6b6ef842392a30f98777f9b485eb5c8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies the finite range model and the bounded Fourier fibers by their coordinate action. It expresses Hausdorff continuity as two spectral approximation requirements with a common frequency radius.",
+      "credit": "Frederik Ravn Klausen asked for this condition in Further questions of the third arXiv version. The paper constructs the fibers and proves their operator norm continuity. This question concerns the spectra of the complete fibers.",
+      "motivation": "Continuity of the infinite volume fiber spectra is the first hypothesis in Klausen’s criterion for convergence of periodic finite volume spectra. It asks whether nearby Fourier frequencies have nearby full complex spectra in both directions.",
+      "statement": "Use matrix-unit vectorization, the relative coordinate $m=y-x$, and the Fourier transform in $x$ with kernel $e^{-\\mathrm i q x}$. With the model in the assumptions, define the effective Hamiltonian coefficient at offset $s\\in\\mathbb Z$ by\n\n$$\nb(s)=h(s)-\\frac{\\mathrm iG}{2}\\sum_{t,w\\in I_r}\\overline{M(w,t+s)}\\,M(w,t).\n$$\n\nFor each $q\\in[0,2\\pi]$, the bounded fiber $A(q)=T(q)+F(q)$ on $\\ell^2(\\mathbb Z;\\mathbb C)$ acts on $u\\in\\ell^2(\\mathbb Z;\\mathbb C)$ at $m\\in\\mathbb Z$ by the following formulas.\n\n$$\n\\begin{aligned}\n(T(q)u)(m)\n  &=-\\mathrm i\\sum_{s\\in I_{2r}} b(s)e^{-\\mathrm i q s}u(m+s)\n      +\\mathrm i\\sum_{s\\in I_{2r}}\\overline{b(s)}u(m-s),\\\\\n(F(q)u)(m)\n  &=G\\sum_{a,b,c\\in I_r} e^{-\\mathrm i q(a-b)}M(a,b)\\overline{M(a+m,c)}\\,u(c-b).\n\\end{aligned}\n$$\n\nProve that the complex spectrum of these bounded operators varies continuously in the Hausdorff metric. In full, prove\n\n$$\n\\forall q_0\\in[0,2\\pi]\\ \\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall q\\in[0,2\\pi],\\qquad\n|q-q_0|<\\delta\\ \\Longrightarrow\\ d_H\\bigl(\\sigma(A(q)),\\sigma(A(q_0))\\bigr)<\\varepsilon.\n$$\n\nHere the Hausdorff metric on nonempty compact subsets $X,Y\\subset\\mathbb C$ is given by\n\n$$\nd_H(X,Y)=\\max\\left\\{\\sup_{x\\in X}\\inf_{y\\in Y}|x-y|,\\ \\sup_{y\\in Y}\\inf_{x\\in X}|x-y|\\right\\}.\n$$",
+      "title": "Hausdorff continuity of the fiber spectra of lattice Lindblad generators"
+    },
+    "zh": {
+      "contribution": "Lean 用逐坐标作用指定有限程模型的有界 Fourier 纤维，并用共享同一频率邻域半径的两条谱点逼近条件表达 Hausdorff 连续性。",
+      "credit": "Frederik Ravn Klausen 在 arXiv 第三版的“进一步的问题”中提出证明该条件。论文构造了纤维并证明其算子范数连续。本题询问的是完整纤维的谱。",
+      "motivation": "无限体积纤维谱的连续性是 Klausen 给出的周期有限体积谱收敛判据的第一项假设。它要求 Fourier 频率接近时，两套完整复谱中的点都能在对方谱中找到近点。",
+      "statement": "采用矩阵单位向量化，以 $m=y-x$ 为相对坐标，并对 $x$ 使用核为 $e^{-\\mathrm i q x}$ 的 Fourier 变换。对假设中的模型，定义有效哈密顿算子在偏移 $s\\in\\mathbb Z$ 处的系数\n\n$$\nb(s)=h(s)-\\frac{\\mathrm iG}{2}\\sum_{t,w\\in I_r}\\overline{M(w,t+s)}\\,M(w,t).\n$$\n\n对每个 $q\\in[0,2\\pi]$，有界纤维算子 $A(q)=T(q)+F(q)$ 作用在 $\\ell^2(\\mathbb Z;\\mathbb C)$ 上。对任意 $u\\in\\ell^2(\\mathbb Z;\\mathbb C)$ 和 $m\\in\\mathbb Z$，其分量由下式给出。\n\n$$\n\\begin{aligned}\n(T(q)u)(m)\n  &=-\\mathrm i\\sum_{s\\in I_{2r}} b(s)e^{-\\mathrm i q s}u(m+s)\n      +\\mathrm i\\sum_{s\\in I_{2r}}\\overline{b(s)}u(m-s),\\\\\n(F(q)u)(m)\n  &=G\\sum_{a,b,c\\in I_r} e^{-\\mathrm i q(a-b)}M(a,b)\\overline{M(a+m,c)}\\,u(c-b).\n\\end{aligned}\n$$\n\n证明这些有界算子的复谱关于 Hausdorff 度量连续，即证明\n\n$$\n\\forall q_0\\in[0,2\\pi]\\ \\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall q\\in[0,2\\pi],\\qquad\n|q-q_0|<\\delta\\ \\Longrightarrow\\ d_H\\bigl(\\sigma(A(q)),\\sigma(A(q_0))\\bigr)<\\varepsilon.\n$$\n\n这里非空紧集 $X,Y\\subset\\mathbb C$ 之间的 Hausdorff 度量为\n\n$$\nd_H(X,Y)=\\max\\left\\{\\sup_{x\\in X}\\inf_{y\\in Y}|x-y|,\\ \\sup_{y\\in Y}\\inf_{x\\in X}|x-y|\\right\\}.\n$$",
+      "title": "格点 Lindblad 生成元的纤维谱的 Hausdorff 连续性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213113-2C80-KlausenLatticeLindbladianFiberSpectrumContinuity",
+  "review_scope": {
+    "boundary_cases": "The radius can be zero, the jump matrix can vanish, and both frequency endpoints are included. The neighborhood at an endpoint is intersected with the closed interval.",
+    "correspondence": {
+      "conclusion": "At each base frequency, one positive frequency radius works for every nearby frequency and both directions of spectral approximation to any prescribed positive tolerance.",
+      "correspondence": "The two directed distance bounds realize the stated Hausdorff metric on nonempty compact complex spectra. The coordinate formula uniquely determines each bounded fiber on the interval.",
+      "definitions": "The model uses a banded self-adjoint difference kernel, translates of a finite support jump matrix, and the negative exponential Fourier transform in the first lattice coordinate.",
+      "hypotheses": "The statement covers every finite support radius, positive real coupling, and admissible pair of complex kernels in the class of Theorem Three dot Two. The jump matrix can have any rank.",
+      "reviewer": "site-review-kvR2M7zf4lyT4xxqJ0UoWBZEgG5nnUWlzcopVG2YkDg",
+      "scope": "The frozen proposition is item one of Theorem Four dot Six. Item two concerns convergence along consistent periodic finite volume grids. The fourth bullet on page fourteen asks about zero in the global spectrum.",
+      "source_statement": "The first bullet of Further questions on page fourteen asks to justify the conditions of Theorem Four dot Six. Its first item on page eight calls for Hausdorff continuity of the full infinite volume fiber spectra."
+    },
+    "dependencies": "The construction uses the model equation, the effective Hamiltonian, the vectorization and Fourier conventions, and the support assumptions. Corollary Three dot Three proves operator norm continuity. Theorem Four dot Six states the spectral continuity as a hypothesis.",
+    "domains": "The single-particle lattice and the relative coordinate are indexed by integers. Each fiber acts on square-summable complex sequences, and the frequency lies in the closed interval from zero to twice pi.",
+    "nonvacuity": "Finite sums of integer shifts and finitely supported matrix entries determine a bounded operator for every admissible frequency. Its spectrum on the nonzero complex sequence space is nonempty and compact.",
+    "preparer": "site-publication-0d4843cdd6b6ef842392a30f98777f9b485eb5c8",
+    "reviewer": "site-review-kvR2M7zf4lyT4xxqJ0UoWBZEgG5nnUWlzcopVG2YkDg",
+    "source_sha256": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa",
+    "target_digest": "9f0f852818488ab2eb654fa3ec98b22e048fe4ff41a24fe2966695a67ed72cd6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik Ravn Klausen"
+    ],
+    "locator": "Section Six, subsection Two, Further questions, page fourteen, first bullet, as applied to the first hypothesis of Theorem Four dot Six on page eight.",
+    "path": "README.md",
+    "prior_credit": "Frederik Ravn Klausen posed the question in the third arXiv version. Theorem Three dot Two constructs the fibers in the finite-range translation-invariant class. Corollary Three dot Three establishes operator norm continuity of the fibers and identifies the full spectrum as the union of their spectra. Theorem Four dot Six takes Hausdorff continuity of the fiber spectra as its first hypothesis.",
+    "revision": "0d4843cdd6b6ef842392a30f98777f9b485eb5c8",
+    "sha256": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa"
+  },
+  "source_digest": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa",
+  "sources": {
+    "README.md": {
+      "sha256": "d0d618f9752c1bc88149a8e3bc036de1b93d16ca6683fa65e2b956911142f9fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ENNReal\n\ndef wishpool_target_prop : Prop :=\n  let E := lp (fun _ : ℤ => ℂ) 2\n  let frequencies := Set.Icc (0 : ℝ) (2 * Real.pi)\n  ∀ (r : ℕ) (G : ℝ) (h : ℤ → ℂ) (jump : ℤ → ℤ → ℂ),\n    0 < G →\n    (∀ s : ℤ, h (-s) = star (h s)) →\n    (∀ s : ℤ, (r : ℤ) < |s| → h s = 0) →\n    (∀ x y : ℤ, (r : ℤ) < |x| ∨ (r : ℤ) < |y| → jump x y = 0) →\n    let support := Finset.Icc (-(r : ℤ)) (r : ℤ)\n    let band := Finset.Icc (-(2 * (r : ℤ))) (2 * (r : ℤ))\n    let coefficient : ℤ → ℂ := fun s =>\n      h s - Complex.I * (G : ℂ) / 2 *\n        (∑ t ∈ support, ∑ w ∈ support, star (jump w (t + s)) * jump w t)\n    let entry : ℝ → E → ℤ → ℂ := fun q u m =>\n      -Complex.I *\n          (∑ s ∈ band, coefficient s *\n            Complex.exp (-Complex.I * (q : ℂ) * (s : ℂ)) * u (m + s)) +\n        Complex.I * (∑ s ∈ band, star (coefficient s) * u (m - s)) +\n        (G : ℂ) * (∑ a ∈ support, ∑ b ∈ support, ∑ c ∈ support,\n          Complex.exp (-Complex.I * (q : ℂ) * ((a - b : ℤ) : ℂ)) *\n            jump a b * star (jump (a + m) c) * u (c - b))\n    ∃ A : ℝ → (E →L[ℂ] E),\n      (∀ q ∈ frequencies, ∀ (u : E) (m : ℤ), A q u m = entry q u m) ∧\n      (∀ q₀ ∈ frequencies, ∀ ε : ℝ, 0 < ε →\n        ∃ δ : ℝ, 0 < δ ∧\n          ∀ q ∈ frequencies, |q - q₀| < δ →\n            (∀ z ∈ spectrum ℂ (A q₀), ∃ w ∈ spectrum ℂ (A q), ‖z - w‖ < ε) ∧\n            (∀ w ∈ spectrum ℂ (A q), ∃ z ∈ spectrum ℂ (A q₀), ‖w - z‖ < ε))\n",
+    "state": "preparing",
+    "target_digest": "9f0f852818488ab2eb654fa3ec98b22e048fe4ff41a24fe2966695a67ed72cd6"
+  },
+  "target_id": "proposition"
+}
